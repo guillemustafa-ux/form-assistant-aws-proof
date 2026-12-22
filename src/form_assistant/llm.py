@@ -34,7 +34,7 @@ class MockProvider:
 class AnthropicProvider:
     """Claude provider. Instantiated only when an API key is configured."""
 
-    MODEL = "claude-sonnet-5"
+    MODEL = "claude-sonnet-5-6"
 
     def __init__(self, api_key: str) -> None:
         import anthropic  # imported lazily; not needed for offline use
@@ -44,7 +44,7 @@ class AnthropicProvider:
     def complete(self, payload: dict) -> str:
         response = self._client.messages.create(
             model=self.MODEL,
-            max_tokens=1024,
+            max_tokens=2048,  # thinking is always on and counts toward this limit
             system=payload["system"],
             messages=payload["messages"],
         )

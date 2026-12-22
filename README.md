@@ -39,7 +39,7 @@ python -m form_assistant.demo
 Answer the form prompts, then ask questions (e.g. "When is the registration
 deadline?"). Each answer prints its source reference and the exact masked
 payload that was sent to the (mock) model. Set `ANTHROPIC_API_KEY` to switch
-the provider to Claude (`claude-sonnet-5`); nothing else changes.
+the provider to Claude (`claude-sonnet-5-6`); nothing else changes.
 
 ## Architecture
 
@@ -54,7 +54,7 @@ User ──> API Gateway ──> Lambda (form_assistant.app.lambda_handler)
          │                  │
          └───── PII masking boundary ─────> LLM provider
               (tokens in, audit on          (MockProvider offline /
-               every outbound payload)       Claude claude-sonnet-5)
+               every outbound payload)       Claude claude-sonnet-5-6)
 ```
 
 CloudWatch: log group with 14-day retention plus an alarm on Lambda errors
